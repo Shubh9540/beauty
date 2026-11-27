@@ -1,0 +1,308 @@
+{
+  "common": {
+    "theme": {
+      "fontFamily": "DM Sans",
+      "displayFontFamily": "Cormorant Garamond"
+    },
+    "Footer": {
+      "logo": "/main logo/footer logo.webp",
+      "logoAlt": "Maison Roselle logo",
+      "quickLinks": [
+        {
+          "id": "fl-home",
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "id": "fl-story",
+          "label": "Our Story",
+          "href": "/#about"
+        },
+        {
+          "id": "fl-how",
+          "label": "How It Works",
+          "href": "/#services"
+        },
+        {
+          "id": "fl-reviews",
+          "label": "Reviews",
+          "href": "/#testimonials"
+        },
+        {
+          "id": "fl-contact",
+          "label": "Contact",
+          "href": "/#contact"
+        }
+      ],
+      "phone": "+1 00000 00000",
+      "phoneHref": "tel:+10000000000",
+      "email": "info@xyz.com",
+      "emailHref": "mailto:info@xyz.com",
+      "address": "123 Main St, New York, NY, USA",
+      "socialLinks": [
+        {
+          "id": "soc-fb",
+          "platform": "facebook",
+          "label": "Facebook",
+          "href": "https://facebook.com"
+        },
+        {
+          "id": "soc-ig",
+          "platform": "instagram",
+          "label": "Instagram",
+          "href": "https://instagram.com"
+        },
+        {
+          "id": "soc-yt",
+          "platform": "youtube",
+          "label": "YouTube",
+          "href": "https://youtube.com"
+        },
+        {
+          "id": "soc-tt",
+          "platform": "tiktok",
+          "label": "TikTok",
+          "href": "https://tiktok.com"
+        }
+      ],
+      "copyright": "© 2026 Maison Roselle. All rights reserved. Powered By Lestow"
+    }
+  },
+  "categories": {
+    "Beauty": {
+      "sections": {
+        "Header": {
+          "variants": {
+            "BeautyHeader2": {
+              "logo": "/main logo/header logo.webp",
+              "logoAlt": "Maison Roselle logo",
+              "navLinks": [
+                {
+                  "id": "nav-home",
+                  "label": "Home",
+                  "href": "/"
+                },
+                {
+                  "id": "nav-about",
+                  "label": "Our Story",
+                  "href": "/#about"
+                },
+                {
+                  "id": "nav-services",
+                  "label": "How It Works",
+                  "href": "/#services"
+                },
+                {
+                  "id": "nav-contact",
+                  "label": "Contact",
+                  "href": "/#contact"
+                }
+              ],
+              "ctaLabel": "Get 20% Off",
+              "ctaHref": "/#offer",
+              "mobileMenuLabel": "Open menu",
+              "closeMenuLabel": "Close menu"
+            }
+          }
+        },
+        "Hero": {
+          "variants": {
+            "BeautyHero2": {
+              "title": "The Everyday Secret to Calm, Glowing Skin",
+              "subtitle": "Thoughtfully made botanical skincare that keeps your morning routine simple and your skin comfortable all day.",
+              "ctaLabel": "Claim 20% Off",
+              "ctaHref": "/#offer",
+              "heroImage": "/hero/velvet-elixir-hero.jpg",
+              "heroImageAlt": "Maison Roselle velvet crimson botanical cream jar",
+              "cardTitle": "Velvet Rosehip Cream",
+              "cardBullets": [
+                "Gentle botanical blend",
+                "Made for sensitive skin"
+              ],
+              "thumbImage": "/hero/hero-jar-thumb.jpg",
+              "thumbImageAlt": "Velvet Rosehip Cream jar close-up"
+            }
+          }
+        },
+        "Marquee": {
+          "variants": {
+            "BeautyMarquee2": {
+              "text": "Simple Rituals for Everyday Glow"
+            }
+          }
+        },
+        "AboutUs": {
+          "variants": {
+            "BeautyAboutUs2": {
+              "eyebrow": "A Quieter Kind of Skincare",
+              "statement": "Great skin shouldn't need a ten-step chore. Our small-batch cream is blended to hydrate deeply, calm redness, and bring out a healthy glow in one easy step.",
+              "image": "/about/atelier-formulation.jpg",
+              "imageAlt": "Maison Roselle skincare jar and botanical oil bottle",
+              "promoText": "Say goodbye to crowded shelves and hello to skin that simply feels good.",
+              "ctaLabel": "See How It Works",
+              "ctaHref": "/#services"
+            }
+          }
+        },
+        "WhyChooseUs": {
+          "variants": {
+            "BeautyWhyChooseUs2": {
+              "title": "Why Choose Maison Roselle",
+              "rows": [
+                {
+                  "id": "w-1",
+                  "title": "Clean Botanical Blend",
+                  "description": "Cold-pressed rosehip, squalane, and chamomile chosen for real comfort."
+                },
+                {
+                  "id": "w-2",
+                  "title": "Always Cruelty-Free",
+                  "description": "Every batch is tested on willing human panels—never on animals."
+                },
+                {
+                  "id": "w-3",
+                  "title": "All-Day Hydration",
+                  "description": "Locks in moisture from your morning coffee straight through to bedtime."
+                },
+                {
+                  "id": "w-4",
+                  "title": "Kind to Every Skin Type",
+                  "description": "Balanced for dry, combination, and easily irritated skin alike."
+                },
+                {
+                  "id": "w-5",
+                  "title": "One Simple Step",
+                  "description": "Melts in cleanly under sunscreen or makeup without pilling."
+                },
+                {
+                  "id": "w-6",
+                  "title": "Freshly Poured Lots",
+                  "description": "Made in small numbered batches so the actives arrive fresh."
+                }
+              ]
+            }
+          }
+        },
+        "Services": {
+          "variants": {
+            "BeautyServices2": {
+              "eyebrow": "How It Works",
+              "title": "Warm a pea-sized drop between your fingertips, press gently into damp skin, and let the botanicals settle in.",
+              "description": "No stinging, no heavy grease—just a soft cushion of moisture that calms tight skin on contact.",
+              "ctaLabel": "Try It Now",
+              "ctaHref": "/#offer",
+              "swatchImage": "/services/cream-swatch.jpg",
+              "swatchImageAlt": "Smooth velvet cream texture swatch",
+              "portraitImage": "/services/facial-sculpting.jpg",
+              "portraitImageAlt": "Soft evening skincare ritual setup"
+            }
+          }
+        },
+        "Offer": {
+          "variants": {
+            "BeautyOffer2": {
+              "title": "A Welcome Gift for Your First Jar!",
+              "image": "/offer/stacked-jars.jpg",
+              "imageAlt": "Stacked Maison Roselle skincare cream jars",
+              "marqueeText": "* Don't miss out! ",
+              "cardText": "Feed your skin deeply and wake up to a softer, calmer glow.",
+              "introText": "Be the first to try our newest batch with a warm welcome offer. Leave your details below and enjoy 20% off your first jar.",
+              "firstNamePlaceholder": "First name *",
+              "lastNamePlaceholder": "Last name *",
+              "emailPlaceholder": "Email *",
+              "checkboxLabel": "Yes, send me occasional batch updates and skincare notes.",
+              "submitLabel": "Submit",
+              "successTitle": "You're on the list!",
+              "successMessage": "Check your inbox shortly for your 20% welcome code from Maison Roselle."
+            }
+          }
+        },
+        "Testimonials": {
+          "variants": {
+            "BeautyTestimonials2": {
+              "title": "Hear from Our Customers",
+              "items": [
+                {
+                  "id": "t-1",
+                  "quote": "My cheeks used to feel tight every afternoon. Two weeks with Velvet Rosehip Cream and my skin finally feels calm and bouncy.",
+                  "authorName": "Sarah J."
+                },
+                {
+                  "id": "t-2",
+                  "quote": "I love that it replaced three separate bottles on my counter. It sinks right in and gives the nicest natural sheen under SPF.",
+                  "authorName": "Emily R."
+                },
+                {
+                  "id": "t-3",
+                  "quote": "Zero heavy perfume, zero redness—just soft, rested skin every single morning. Already ordered my second jar.",
+                  "authorName": "Mia L."
+                }
+              ]
+            }
+          }
+        },
+        "Contact": {
+          "variants": {
+            "BeautyContact2": {
+              "title": "Get In Touch",
+              "introText": "Have a question about ingredients, sensitive skin, or your order? Write to us anytime—we're real people and happy to help.",
+              "phone": "+1 00000 00000",
+              "phoneHref": "tel:+10000000000",
+              "email": "info@xyz.com",
+              "emailHref": "mailto:info@xyz.com",
+              "address": "123 Main St, New York, NY, USA",
+              "firstNamePlaceholder": "First name *",
+              "lastNamePlaceholder": "Last name *",
+              "emailPlaceholder": "Email *",
+              "messagePlaceholder": "Write your message here...",
+              "submitLabel": "Submit",
+              "successTitle": "Message sent",
+              "successMessage": "Thanks for writing to Maison Roselle. Someone from our studio will reply within one business day.",
+              "resetLabel": "Send Another Note",
+              "image": "/faq/velvet-treatment-room.jpg",
+              "imageAlt": "Maison Roselle calm studio treatment corner"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pages": {
+    "home": {
+      "components": [
+        {
+          "key": "Hero",
+          "component": "BeautyHero2"
+        },
+        {
+          "key": "Marquee",
+          "component": "BeautyMarquee2"
+        },
+        {
+          "key": "AboutUs",
+          "component": "BeautyAboutUs2"
+        },
+        {
+          "key": "WhyChooseUs",
+          "component": "BeautyWhyChooseUs2"
+        },
+        {
+          "key": "Services",
+          "component": "BeautyServices2"
+        },
+        {
+          "key": "Offer",
+          "component": "BeautyOffer2"
+        },
+        {
+          "key": "Testimonials",
+          "component": "BeautyTestimonials2"
+        },
+        {
+          "key": "Contact",
+          "component": "BeautyContact2"
+        }
+      ]
+    }
+  }
+}
