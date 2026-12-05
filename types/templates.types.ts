@@ -22,6 +22,9 @@ export interface FooterData {
   address: string;
   socialLinks: SocialLinkItem[];
   copyright: string;
+  poweredByPrefix: string;
+  poweredByLabel: string;
+  poweredByUrl: string;
 }
 
 export interface BeautyHeaderData {

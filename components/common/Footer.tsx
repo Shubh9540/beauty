@@ -78,7 +78,17 @@ export function Footer({ data }: FooterProps) {
             />
           </div>
 
-          <p className="text-xs text-[#d9c1c6]">{data.copyright}</p>
+          <p className="text-xs text-[#d9c1c6]">
+            {data.copyright} {data.poweredByPrefix}{' '}
+            <a
+              href={data.poweredByUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 text-[var(--color-accent)] hover:text-white transition-colors"
+            >
+              {data.poweredByLabel}
+            </a>
+          </p>
         </div>
       </div>
     </footer>

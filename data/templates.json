@@ -65,7 +65,10 @@
           "href": "https://tiktok.com"
         }
       ],
-      "copyright": "© 2026 Maison Roselle. All rights reserved. Powered By Lestow"
+      "copyright": "© 2026 Maison Roselle. All Rights Reserved.",
+      "poweredByPrefix": "| Powered By",
+      "poweredByLabel": "Lestow",
+      "poweredByUrl": "https://lestow.com/"
     }
   },
   "categories": {
