@@ -57,6 +57,7 @@ select {
 
 .font-display-title {
   font-family: var(--font-display-site, Georgia, serif);
+  line-height: 1.14 !important;
 }
 
 .hero-surface {

@@ -66,7 +66,7 @@ export function AboutUs({ data }: AboutUsProps) {
           </motion.div>
 
           <div className="lg:col-span-8">
-            <h2 className="font-display-title text-3xl sm:text-4xl lg:text-[2.85rem] font-normal leading-[1.28]">
+            <h2 className="font-display-title text-3xl sm:text-4xl lg:text-[2.85rem] font-normal leading-[1.45]">
               {words.map((word, idx) => (
                 <ScrollWord
                   key={`${word}-${idx}`}

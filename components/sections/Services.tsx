@@ -48,7 +48,7 @@ export function Services({ data }: ServicesProps) {
                   className="h-0.5 w-full bg-[var(--color-accent)] origin-left mt-1"
                 />
               </div>
-              <h2 className="font-display-title text-3xl sm:text-4xl lg:text-[2.75rem] font-normal leading-[1.28] text-[var(--color-heading)] max-w-2xl">
+              <h2 className="font-display-title text-3xl sm:text-4xl lg:text-[2.75rem] font-normal leading-[1.45] text-[var(--color-heading)] max-w-2xl">
                 {data.title}
               </h2>
             </motion.div>

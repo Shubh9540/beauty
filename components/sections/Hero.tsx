@@ -22,7 +22,7 @@ export function Hero({ data }: HeroProps) {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE }}
-              className="font-display-title text-4xl sm:text-5xl lg:text-[3.4rem] font-normal leading-[1.22] text-[var(--color-heading)]"
+              className="font-display-title text-4xl sm:text-5xl lg:text-[3.4rem] font-normal leading-[1.35] text-[var(--color-heading)]"
             >
               {data.title}
             </motion.h1>

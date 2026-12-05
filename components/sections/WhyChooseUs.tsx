@@ -23,7 +23,7 @@ export function WhyChooseUs({ data }: WhyChooseUsProps) {
           transition={{ duration: 0.7, ease: EASE }}
           className="mb-8 lg:mb-10"
         >
-          <h2 className="font-display-title text-4xl sm:text-5xl font-normal leading-[1.2] text-[var(--color-heading)]">
+          <h2 className="font-display-title text-4xl sm:text-5xl font-normal leading-[1.38] text-[var(--color-heading)]">
             {data.title}
           </h2>
         </motion.div>
@@ -38,7 +38,7 @@ export function WhyChooseUs({ data }: WhyChooseUsProps) {
               transition={{ duration: 0.55, delay: idx * 0.07, ease: EASE }}
               className="group py-5 sm:py-6 px-2 -mx-2 rounded-xl grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 items-center hover:bg-[var(--color-bg-soft)] transition-colors duration-200"
             >
-              <h3 className="md:col-span-7 font-display-title text-2xl sm:text-3xl font-normal text-[var(--color-primary)] group-hover:translate-x-1.5 transition-transform duration-200">
+              <h3 className="md:col-span-7 font-display-title text-2xl sm:text-3xl font-normal leading-[1.38] text-[var(--color-primary)] group-hover:translate-x-1.5 transition-transform duration-200">
                 {row.title}
               </h3>
               <p className="md:col-span-5 text-sm leading-relaxed text-[var(--color-text)]">

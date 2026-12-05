@@ -52,7 +52,7 @@ export function Contact({ data }: ContactProps) {
           transition={{ duration: 0.7, ease: EASE }}
           className="mb-8 lg:mb-10"
         >
-          <h2 className="font-display-title text-4xl sm:text-5xl font-normal leading-[1.2] text-[var(--color-heading)]">
+          <h2 className="font-display-title text-4xl sm:text-5xl font-normal leading-[1.38] text-[var(--color-heading)]">
             {data.title}
           </h2>
         </motion.div>

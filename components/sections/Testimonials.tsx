@@ -24,7 +24,7 @@ export function Testimonials({ data }: TestimonialsProps) {
           transition={{ duration: 0.7, ease: EASE }}
           className="mb-8 lg:mb-10"
         >
-          <h2 className="font-display-title text-4xl sm:text-5xl font-normal leading-[1.2] text-[#fffbfa]">
+          <h2 className="font-display-title text-4xl sm:text-5xl font-normal leading-[1.38] text-[#fffbfa]">
             {data.title}
           </h2>
         </motion.div>
