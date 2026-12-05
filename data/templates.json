@@ -96,6 +96,11 @@
                   "href": "/#services"
                 },
                 {
+                  "id": "nav-reviews",
+                  "label": "Reviews",
+                  "href": "/#testimonials"
+                },
+                {
                   "id": "nav-contact",
                   "label": "Contact",
                   "href": "/#contact"

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FiMenu, FiX } from 'react-icons/fi';
@@ -12,24 +12,109 @@ interface HeaderProps {
 
 export function Header({ data }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>(data.navLinks[0]?.href ?? '/');
+
+  useEffect(() => {
+    const allTargets = [
+      ...data.navLinks.filter((item) => item.href.startsWith('/#')).map((item) => item.href),
+      ...(data.ctaHref.startsWith('/#') ? [data.ctaHref] : []),
+    ].map((href) => ({
+      href,
+      id: href.replace('/#', ''),
+    }));
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+
+      if (y < 160) {
+        setActiveHref(data.navLinks[0]?.href ?? '/');
+        return;
+      }
+
+      const scrollPos = y + 180;
+      let matched = data.navLinks[0]?.href ?? '/';
+      let bestTop = -1;
+
+      for (const item of allTargets) {
+        const el = document.getElementById(item.id);
+        if (el && el.offsetTop <= scrollPos && el.offsetTop >= bestTop) {
+          bestTop = el.offsetTop;
+          matched = item.href;
+        }
+      }
+
+      if (window.innerHeight + y >= document.documentElement.scrollHeight - 80) {
+        const lastNav = data.navLinks[data.navLinks.length - 1];
+        if (lastNav) matched = lastNav.href;
+      }
+
+      setActiveHref(matched);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [data.navLinks, data.ctaHref]);
+
+  const isCtaActive = activeHref === data.ctaHref;
 
   return (
-    <header className="w-full bg-[var(--color-bg-main)] border-b border-[var(--color-border)]">
-      <div className="max-w-[1280px] mx-auto px-4 lg:px-8 py-5 flex items-center justify-between gap-6">
-        {/* Left: Stacked Vertical Nav Links (wh-1153 signature, zero login) */}
-        <nav className="hidden md:flex flex-col gap-1 text-xs tracking-wide text-[var(--color-heading)]">
-          {data.navLinks.map((link, idx) => (
-            <Link
-              key={`${link.id}-${idx}`}
-              href={link.href}
-              className={`hover:text-[var(--color-primary)] transition-colors w-fit ${
-                idx === 0 ? 'underline underline-offset-4 font-medium' : ''
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+    <header
+      className={`sticky top-0 z-50 w-full border-b border-[var(--color-border)] transition-all duration-300 ${
+        scrolled
+          ? 'bg-[#fffbfa]/95 backdrop-blur-md shadow-sm py-2.5'
+          : 'bg-[var(--color-bg-main)] py-5'
+      }`}
+    >
+      <div className="max-w-[1280px] mx-auto px-4 lg:px-8 flex items-center justify-between gap-6">
+        {/* Left Nav: Vertical stacked at top (normal), compact horizontal pill bar when sticky */}
+        {scrolled ? (
+          <nav className="hidden md:flex items-center gap-1 lg:gap-2 text-xs tracking-wide">
+            {data.navLinks.map((link, idx) => {
+              const isActive = activeHref === link.href;
+              return (
+                <Link
+                  key={`${link.id}-${idx}`}
+                  href={link.href}
+                  className={`relative rounded-full px-3.5 py-1.5 transition-all duration-200 whitespace-nowrap ${
+                    isActive
+                      ? 'bg-[var(--color-primary-soft)] text-[var(--color-primary)] font-semibold'
+                      : 'text-[var(--color-heading)] hover:text-[var(--color-primary)] hover:bg-[var(--color-bg-soft)]'
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-3.5 right-3.5 -bottom-0.5 h-0.5 rounded-full bg-[var(--color-primary)]"
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+        ) : (
+          <nav className="hidden md:flex flex-col gap-1 text-xs tracking-wide text-[var(--color-heading)]">
+            {data.navLinks.map((link, idx) => {
+              const isActive = activeHref === link.href;
+              return (
+                <Link
+                  key={`${link.id}-${idx}`}
+                  href={link.href}
+                  className={`hover:text-[var(--color-primary)] transition-colors w-fit ${
+                    isActive
+                      ? 'underline underline-offset-4 font-semibold text-[var(--color-primary)]'
+                      : ''
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+        )}
 
         {/* Center: Brand Logo */}
         <Link href="/" className="flex items-center shrink-0">
@@ -39,15 +124,23 @@ export function Header({ data }: HeaderProps) {
             width={320}
             height={88}
             unoptimized
-            className="h-14 sm:h-16 md:h-20 w-auto object-contain"
+            className={`w-auto object-contain transition-all duration-300 ${
+              scrolled ? 'h-11 sm:h-12 md:h-14' : 'h-14 sm:h-16 md:h-20'
+            }`}
           />
         </Link>
 
-        {/* Right: Single Clean CTA Pill (No Login) */}
+        {/* Right: Single Clean CTA */}
         <div className="hidden md:flex items-center">
           <Link
             href={data.ctaHref}
-            className="rounded-lg px-5 py-2.5 text-xs font-semibold bg-[var(--color-accent)] text-[var(--color-heading)] hover:bg-[var(--color-primary)] hover:text-white transition-colors"
+            className={`px-5 py-2.5 text-xs font-semibold transition-all ${
+              scrolled ? 'rounded-full shadow-sm' : 'rounded-lg'
+            } ${
+              isCtaActive
+                ? 'bg-[var(--color-primary)] text-white ring-2 ring-[var(--color-accent)] ring-offset-2'
+                : 'bg-[var(--color-accent)] text-[var(--color-heading)] hover:bg-[var(--color-primary)] hover:text-white'
+            }`}
           >
             {data.ctaLabel}
           </Link>
@@ -65,22 +158,33 @@ export function Header({ data }: HeaderProps) {
 
       {mobileOpen && (
         <div className="md:hidden bg-[var(--color-bg-main)] border-t border-[var(--color-border)] px-4 py-5 space-y-4">
-          <nav className="flex flex-col gap-3">
-            {data.navLinks.map((link, idx) => (
-              <Link
-                key={`${link.id}-${idx}`}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium text-[var(--color-heading)] hover:text-[var(--color-primary)] transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav className="flex flex-col gap-2">
+            {data.navLinks.map((link, idx) => {
+              const isActive = activeHref === link.href;
+              return (
+                <Link
+                  key={`${link.id}-${idx}`}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-xl px-3.5 py-2 text-sm transition-colors ${
+                    isActive
+                      ? 'bg-[var(--color-primary-soft)] text-[var(--color-primary)] font-semibold'
+                      : 'font-medium text-[var(--color-heading)] hover:text-[var(--color-primary)]'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
           <Link
             href={data.ctaHref}
             onClick={() => setMobileOpen(false)}
-            className="inline-block rounded-lg px-5 py-2.5 text-xs font-semibold bg-[var(--color-accent)] text-[var(--color-heading)]"
+            className={`inline-block rounded-lg px-5 py-2.5 text-xs font-semibold transition-all ${
+              isCtaActive
+                ? 'bg-[var(--color-primary)] text-white ring-2 ring-[var(--color-accent)]'
+                : 'bg-[var(--color-accent)] text-[var(--color-heading)]'
+            }`}
           >
             {data.ctaLabel}
           </Link>
