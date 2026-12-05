@@ -75,9 +75,17 @@ export interface BeautyWhyChooseUsData {
   rows: WhyChooseUsRowItem[];
 }
 
+export interface HowItWorksStepItem {
+  id: string;
+  number: string;
+  title: string;
+  detail: string;
+}
+
 export interface BeautyServicesData {
   eyebrow: string;
   title: string;
+  steps: HowItWorksStepItem[];
   description: string;
   ctaLabel: string;
   ctaHref: string;

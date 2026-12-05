@@ -2,11 +2,14 @@
 
 import { FormEvent, useState } from 'react';
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 import { BeautyOfferData } from '@/types/templates.types';
 
 interface OfferProps {
   data: BeautyOfferData;
 }
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Offer({ data }: OfferProps) {
   const [submitted, setSubmitted] = useState(false);
@@ -26,15 +29,27 @@ export function Offer({ data }: OfferProps) {
       className="w-full py-8 lg:py-14 bg-[var(--color-bg-main)] overflow-hidden"
     >
       <div className="max-w-[1280px] mx-auto px-4 lg:px-8">
-        <div className="mb-8 lg:mb-10">
-          <h2 className="font-display-title text-4xl sm:text-5xl font-normal leading-[1.06] text-[var(--color-heading)]">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="mb-8 lg:mb-10"
+        >
+          <h2 className="font-display-title text-4xl sm:text-5xl font-normal leading-[1.2] text-[var(--color-heading)]">
             {data.title}
           </h2>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: Stacked Jars Photo + Overlapping Promo Marquee Card */}
-          <div className="lg:col-span-6 relative">
+          {/* Left: Stacked Jars Photo + Pop-In Overlapping Promo Marquee Card */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, ease: EASE }}
+            className="lg:col-span-6 relative"
+          >
             <div className="relative aspect-[11/12] w-full rounded-2xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-card)] shadow-sm">
               <Image
                 src={data.image}
@@ -46,7 +61,13 @@ export function Offer({ data }: OfferProps) {
             </div>
 
             {/* Overlapping Accent Card at Upper-Right */}
-            <div className="mt-4 sm:mt-0 sm:absolute sm:top-6 sm:-right-4 sm:max-w-[270px] rounded-2xl bg-[var(--color-accent)] text-[var(--color-heading)] border border-[var(--color-border)] shadow-lg overflow-hidden">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, rotate: -3 }}
+              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.2, ease: EASE }}
+              className="mt-4 sm:mt-0 sm:absolute sm:top-6 sm:-right-4 sm:max-w-[270px] rounded-2xl bg-[var(--color-accent)] text-[var(--color-heading)] border border-[var(--color-border)] shadow-lg overflow-hidden hover:-translate-y-1 transition-transform duration-300"
+            >
               <div className="py-2 border-b border-[var(--color-heading)]/20 overflow-hidden">
                 <div className="animate-marquee flex items-center gap-4 text-xs font-semibold whitespace-nowrap">
                   {Array.from({ length: 8 }).map((_, idx) => (
@@ -57,11 +78,17 @@ export function Offer({ data }: OfferProps) {
               <p className="p-4 font-display-title text-xl leading-snug text-[var(--color-heading)]">
                 {data.cardText}
               </p>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Right: Intro Copy + Pill-Input Form */}
-          <div className="lg:col-span-5 lg:col-start-8 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, delay: 0.12, ease: EASE }}
+            className="lg:col-span-5 lg:col-start-8 space-y-6"
+          >
             <p className="text-sm sm:text-base leading-relaxed text-[var(--color-text)]">
               {data.introText}
             </p>
@@ -81,7 +108,7 @@ export function Offer({ data }: OfferProps) {
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder={data.firstNamePlaceholder}
-                  className="w-full rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-5 py-3 text-sm text-[var(--color-heading)] focus:outline-none focus:border-[var(--color-primary)]"
+                  className="w-full rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-5 py-3 text-sm text-[var(--color-heading)] focus:outline-none focus:border-[var(--color-primary)] transition-colors"
                 />
                 <input
                   type="text"
@@ -89,7 +116,7 @@ export function Offer({ data }: OfferProps) {
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   placeholder={data.lastNamePlaceholder}
-                  className="w-full rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-5 py-3 text-sm text-[var(--color-heading)] focus:outline-none focus:border-[var(--color-primary)]"
+                  className="w-full rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-5 py-3 text-sm text-[var(--color-heading)] focus:outline-none focus:border-[var(--color-primary)] transition-colors"
                 />
                 <input
                   type="email"
@@ -97,7 +124,7 @@ export function Offer({ data }: OfferProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={data.emailPlaceholder}
-                  className="w-full rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-5 py-3 text-sm text-[var(--color-heading)] focus:outline-none focus:border-[var(--color-primary)]"
+                  className="w-full rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-5 py-3 text-sm text-[var(--color-heading)] focus:outline-none focus:border-[var(--color-primary)] transition-colors"
                 />
 
                 <label className="flex items-start gap-2.5 pt-1 text-xs text-[var(--color-text-muted)] cursor-pointer">
@@ -118,10 +145,9 @@ export function Offer({ data }: OfferProps) {
                 </button>
               </form>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
   );
 }
-

@@ -196,6 +196,26 @@
             "BeautyServices2": {
               "eyebrow": "How It Works",
               "title": "Warm a pea-sized drop between your fingertips, press gently into damp skin, and let the botanicals settle in.",
+              "steps": [
+                {
+                  "id": "step-1",
+                  "number": "01",
+                  "title": "Warm",
+                  "detail": "Soften a pea-sized drop between clean fingertips."
+                },
+                {
+                  "id": "step-2",
+                  "number": "02",
+                  "title": "Press",
+                  "detail": "Press gently onto damp cheeks, neck, and forehead."
+                },
+                {
+                  "id": "step-3",
+                  "number": "03",
+                  "title": "Glow",
+                  "detail": "Seals in moisture for calm, all-day radiance."
+                }
+              ],
               "description": "No stinging, no heavy grease—just a soft cushion of moisture that calms tight skin on contact.",
               "ctaLabel": "Try It Now",
               "ctaHref": "/#offer",
